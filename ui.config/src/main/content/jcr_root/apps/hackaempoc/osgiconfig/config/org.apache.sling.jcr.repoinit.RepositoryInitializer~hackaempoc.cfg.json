@@ -1,0 +1,7 @@
+{
+    "scripts": [
+        "create path (sling:OrderedFolder) /content/dam/hackaempoc",
+        "create path (nt:unstructured) /content/dam/hackaempoc/jcr:content",
+        "set properties on /content/dam/hackaempoc/jcr:content\n  set cq:conf{String} to /conf/hackaempoc\n  set jcr:title{String} to \"Hack AEM POC\"\nend"
+    ]
+}

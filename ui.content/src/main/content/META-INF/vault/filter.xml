@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workspaceFilter version="1.0">
+    <filter root="/conf/hackaempoc" mode="merge"/>
+    <filter root="/content/hackaempoc" mode="merge"/>
+    <filter root="/content/dam/hackaempoc" mode="merge">
+        <exclude pattern="/content/dam/hackaempoc(/.*)?"/>
+        <include pattern="/content/dam/hackaempoc/jcr:content(/.*)?"/>
+    </filter>
+    <filter root="/content/dam/hackaempoc/asset.jpg" mode="merge"/>
+    <filter root="/content/experience-fragments/hackaempoc" mode="merge"/>
+</workspaceFilter>
