@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+          xmlns:cq="http://www.day.com/jcr/cq/1.0"
+          xmlns:jcr="http://www.jcp.org/jcr/1.0"
+          xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+          jcr:primaryType="nt:unstructured"
+          jcr:title="Hero Section"
+          sling:resourceType="cq/gui/components/authoring/dialog">
+    <content
+        jcr:primaryType="nt:unstructured"
+        sling:resourceType="granite/ui/components/coral/foundation/container">
+        <items jcr:primaryType="nt:unstructured">
+            <tabs
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/tabs"
+                maximized="{Boolean}true">
+                <items jcr:primaryType="nt:unstructured">
+
+                    <!-- Content Tab -->
+                    <contentTab
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Content"
+                        sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns">
+
+                        <items jcr:primaryType="nt:unstructured">
+                            <column
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/container">
+
+                                <items jcr:primaryType="nt:unstructured">
+                                    <heading
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                        fieldLabel="Heading"
+                                        fieldDescription="Main heading for the hero section (only used if Slides tab is empty)"
+                                        name="./heading"/>
+
+                                    <description
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/textarea"
+                                        fieldLabel="Description"
+                                        fieldDescription="Hero description text"
+                                        name="./description"
+                                        rows="4"/>
+
+                                    <heroImage
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="cq/gui/components/authoring/dialog/fileupload"
+                                        fieldLabel="Hero Image"
+                                        fieldDescription="Upload hero image (displays on right side)"
+                                        name="./heroImage"
+                                        multiple="{Boolean}false"
+                                        fileNameParameter="./heroImageName"
+                                        fileReferenceParameter="./heroImagePath"
+                                        mimeTypes="[image/gif,image/jpeg,image/png,image/webp,image/svg+xml]"/>
+
+                                    <imageAlt
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                        fieldLabel="Image Alt Text"
+                                        fieldDescription="Alternative text for accessibility"
+                                        name="./imageAlt"/>
+
+                                    <ctaText
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                        fieldLabel="Button Text"
+                                        fieldDescription="Text for call-to-action button"
+                                        name="./ctaText"/>
+
+                                    <ctaLink
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="cq/gui/components/coral/common/form/pagefield"
+                                        fieldLabel="Button Link"
+                                        fieldDescription="Link for CTA button"
+                                        name="./ctaLink"
+                                        rootPath="/content"/>
+
+                                    <showArrow
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                        fieldLabel="Show Arrow Icon"
+                                        fieldDescription="Display arrow icon on button"
+                                        name="./showArrow"
+                                        text="Show arrow icon on button"
+                                        checked="{Boolean}true"/>
+                                </items>
+                            </column>
+                        </items>
+                    </contentTab>
+
+                    <!-- Carousel Tab -->
+                    <carouselTab
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Slides"
+                        sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns">
+
+                        <items jcr:primaryType="nt:unstructured">
+                            <column
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/container">
+
+                                <items jcr:primaryType="nt:unstructured">
+                                    <slides
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/multifield"
+                                        fieldLabel="Hero Slides"
+                                        fieldDescription="Add multiple slides for carousel (optional - leave empty for single slide)"
+                                        composite="{Boolean}true">
+                                        <field
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="granite/ui/components/coral/foundation/container"
+                                            name="./slides">
+                                            <items jcr:primaryType="nt:unstructured">
+                                                <slideHeading
+                                                    jcr:primaryType="nt:unstructured"
+                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                    fieldLabel="Slide Heading"
+                                                    name="slideHeading"/>
+
+                                                <slideDescription
+                                                    jcr:primaryType="nt:unstructured"
+                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textarea"
+                                                    fieldLabel="Slide Description"
+                                                    name="slideDescription"
+                                                    rows="3"/>
+
+                                                <slideImage
+                                                    jcr:primaryType="nt:unstructured"
+                                                    sling:resourceType="cq/gui/components/authoring/dialog/fileupload"
+                                                    fieldLabel="Slide Image"
+                                                    name="slideImage"
+                                                    multiple="{Boolean}false"
+                                                    fileNameParameter="slideImageName"
+                                                    fileReferenceParameter="slideImagePath"
+                                                    mimeTypes="[image/gif,image/jpeg,image/png,image/webp,image/svg+xml]"/>
+
+                                                <slideCtaText
+                                                    jcr:primaryType="nt:unstructured"
+                                                    sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                    fieldLabel="Slide Button Text"
+                                                    name="slideCtaText"/>
+
+                                                <slideCtaLink
+                                                    jcr:primaryType="nt:unstructured"
+                                                    sling:resourceType="cq/gui/components/coral/common/form/pagefield"
+                                                    fieldLabel="Slide Button Link"
+                                                    name="slideCtaLink"
+                                                    rootPath="/content"/>
+                                            </items>
+                                        </field>
+                                    </slides>
+
+                                    <autoPlay
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/checkbox"
+                                        fieldLabel="Auto Play"
+                                        fieldDescription="Automatically rotate slides"
+                                        name="./autoPlay"
+                                        text="Enable auto-play"
+                                        checked="{Boolean}true"/>
+
+                                    <autoPlayDelay
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/numberfield"
+                                        fieldLabel="Auto Play Delay (seconds)"
+                                        fieldDescription="Time between slides in seconds"
+                                        name="./autoPlayDelay"
+                                        value="5"
+                                        min="2"
+                                        max="10"/>
+                                </items>
+                            </column>
+                        </items>
+                    </carouselTab>
+
+                    <!-- Style Tab -->
+                    <styleTab
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Styles"
+                        sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns">
+
+                        <items jcr:primaryType="nt:unstructured">
+                            <column
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/container">
+
+                                <items jcr:primaryType="nt:unstructured">
+                                    <backgroundColor
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/colorfield"
+                                        fieldLabel="Background Color"
+                                        fieldDescription="Background color for hero section"
+                                        name="./backgroundColor"/>
+
+                                    <textColor
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/colorfield"
+                                        fieldLabel="Text Color"
+                                        fieldDescription="Color for heading and description text"
+                                        name="./textColor"/>
+
+                                    <buttonColor
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/colorfield"
+                                        fieldLabel="Button Color"
+                                        fieldDescription="Background color for button"
+                                        name="./buttonColor"/>
+
+                                    <buttonTextColor
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/form/colorfield"
+                                        fieldLabel="Button Text Color"
+                                        fieldDescription="Text color for button"
+                                        name="./buttonTextColor"/>
+                                </items>
+                            </column>
+                        </items>
+                    </styleTab>
+                </items>
+            </tabs>
+        </items>
+    </content>
+</jcr:root>

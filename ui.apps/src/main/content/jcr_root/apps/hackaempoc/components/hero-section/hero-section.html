@@ -1,0 +1,115 @@
+<sly data-sly-use.model="com.hack.aem.poc.core.models.HeroSectionModel"/>
+
+<sly data-sly-test="${model.heading || model.hasSlides}">
+    <section class="hero-section"
+             style="background-color: ${model.backgroundColor @ context='styleString'}; color: ${model.textColor @ context='styleString'};"
+             data-autoplay="true"
+             data-delay="5">
+
+        <div class="hero-section__carousel">
+
+            <!-- Slides Container -->
+            <div class="hero-section__slides">
+
+                <!-- If carousel slides exist, use ONLY them (ignore Content tab) -->
+                <sly data-sly-test="${model.hasSlides}">
+                    <sly data-sly-list.slide="${model.getSlides}">
+                        <div class="hero-section__slide ${slideList.index == 0 ? 'active' : ''}" data-slide="${slideList.index}">
+                            <div class="hero-section__container">
+
+                                <!-- Left Column: Content -->
+                                <div class="hero-section__content">
+                                    <h1 class="hero-section__heading">
+                                        ${slide.slideHeading @ context='text'}
+                                    </h1>
+
+                                    <p class="hero-section__description" data-sly-test="${slide.slideDescription}">
+                                        ${slide.slideDescription @ context='text'}
+                                    </p>
+
+                                    <a href="${slide.slideCtaLink @ extension='html', context='uri'}"
+                                       class="hero-section__cta"
+                                       style="background-color: ${model.buttonColor @ context='styleString'}; color: ${model.buttonTextColor @ context='styleString'};"
+                                       data-sly-test="${slide.hasSlideCTA}">
+                                        ${slide.slideCtaText @ context='text'}
+                                        <svg class="hero-section__arrow" data-sly-test="${model.showArrow}" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </a>
+                                </div>
+
+                                <!-- Right Column: Image -->
+                                <div class="hero-section__image-wrapper" data-sly-test="${slide.hasSlideImage}">
+                                    <img src="${slide.slideImagePath @ context='uri'}"
+                                         alt="${slide.slideHeading @ context='attribute'}"
+                                         class="hero-section__image"
+                                         loading="lazy"/>
+                                </div>
+
+                            </div>
+                        </div>
+                    </sly>
+                </sly>
+
+                <!-- Otherwise, use default content from Content tab (ONLY if no slides) -->
+                <sly data-sly-test="${!model.hasSlides && model.heading}">
+                    <div class="hero-section__slide active" data-slide="0">
+                        <div class="hero-section__container">
+
+                            <!-- Left Column: Content -->
+                            <div class="hero-section__content">
+                                <h1 class="hero-section__heading">
+                                    ${model.heading @ context='text'}
+                                </h1>
+
+                                <p class="hero-section__description" data-sly-test="${model.description}">
+                                    ${model.description @ context='text'}
+                                </p>
+
+                                <a href="${model.ctaLink @ extension='html', context='uri'}"
+                                   class="hero-section__cta"
+                                   style="background-color: ${model.buttonColor @ context='styleString'}; color: ${model.buttonTextColor @ context='styleString'};"
+                                   data-sly-test="${model.hasCTA}">
+                                    ${model.ctaText @ context='text'}
+                                    <svg class="hero-section__arrow" data-sly-test="${model.showArrow}" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </a>
+                            </div>
+
+                            <!-- Right Column: Image -->
+                            <div class="hero-section__image-wrapper" data-sly-test="${model.hasHeroImage}">
+                                <img src="${model.heroImagePath @ context='uri'}"
+                                     alt="${model.imageAlt @ context='attribute'}"
+                                     class="hero-section__image"
+                                     loading="lazy"/>
+                            </div>
+
+                        </div>
+                    </div>
+                </sly>
+
+            </div>
+
+            <!-- Carousel Dots Navigation -->
+            <div class="hero-section__dots" data-sly-test="${model.slideCount > 1}">
+                <sly data-sly-list.slide="${model.slides}">
+                    <button class="hero-section__dot ${slideList.index == 0 ? 'active' : ''}"
+                            data-slide-index="${slideList.index}"
+                            aria-label="Go to slide ${slideList.count}">
+                    </button>
+                </sly>
+            </div>
+
+        </div>
+    </section>
+</sly>
+
+<!-- Placeholder for author mode -->
+<sly data-sly-test="${!model.heading && !model.hasSlides}">
+    <div class="cq-placeholder" data-emptytext="Hero Section coming!"></div>
+</sly>
+
+<script>
+(function(){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init)}else{init()}function init(){document.querySelectorAll('section.hero-section').forEach(function(c){var s=c.querySelectorAll('.hero-section__slide'),d=c.querySelectorAll('.hero-section__dot');if(s.length<=1)return;var i=0,t=null,a=c.dataset.autoplay==='true',delay=parseInt(c.dataset.delay||5)*1e3;function show(n){s.forEach(x=>x.classList.remove('active'));d.forEach(x=>x.classList.remove('active'));i=n>=s.length?0:n<0?s.length-1:n;s[i].classList.add('active');d[i].classList.add('active')}function next(){show(i+1)}d.forEach(x=>x.addEventListener('click',function(){show(parseInt(this.dataset.slideIndex));if(a){stop();start()}}));function start(){if(a)t=setInterval(next,delay)}function stop(){if(t){clearInterval(t);t=null}}c.addEventListener('mouseenter',()=>{if(a)stop()});c.addEventListener('mouseleave',()=>{if(a)start()});start()})}})();
+</script>
