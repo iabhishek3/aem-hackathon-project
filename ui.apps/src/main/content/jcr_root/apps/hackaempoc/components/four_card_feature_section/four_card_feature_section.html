@@ -7,7 +7,7 @@
 <sly data-sly-call="${clientlib.css @ categories='hackaempoc.site'}"/>
 <section class="cmp-four-card-feature"
          data-sly-use.model="com.hack.aem.poc.core.models.FourCardFeatureSectionModel"
-         data-sly-test="${model.valid}">
+         data-sly-test="${model.valid || wcmmode.edit}">
     
     <!-- Header Section -->
     <div class="cmp-four-card-feature__header" data-sly-test="${model.heading || model.description}">

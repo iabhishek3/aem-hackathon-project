@@ -98,35 +98,35 @@
                                 composite="{Boolean}true"
                                 fieldLabel="Cards"
                                 fieldDescription="Add up to four cards with image, title and description"
-                                emptyText="Add card"
-                                name="./cards">
-                                <field
-                                    jcr:primaryType="nt:unstructured"
-                                    sling:resourceType="granite/ui/components/coral/foundation/container">
+                                emptyText="Add card">
+                                    <field
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/container"
+                                        name="./cards">
                                     <items jcr:primaryType="nt:unstructured">
                                         <imagePath
                                             jcr:primaryType="nt:unstructured"
                                             sling:resourceType="granite/ui/components/coral/foundation/form/pathfield"
                                             fieldLabel="Image"
                                             fieldDescription="Select an image from DAM"
-                                            name="./imagePath"
+                                            name="imagePath"
                                             rootPath="/content/dam"
                                             forceSelection="{Boolean}true"/>
                                         <imageAlt
                                             jcr:primaryType="nt:unstructured"
                                             sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                             fieldLabel="Image Alt Text"
-                                            name="./imageAlt"/>
+                                            name="imageAlt"/>
                                         <title
                                             jcr:primaryType="nt:unstructured"
                                             sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
                                             fieldLabel="Title"
-                                            name="./title"/>
+                                            name="title"/>
                                         <cardDescription
                                             jcr:primaryType="nt:unstructured"
                                             sling:resourceType="granite/ui/components/coral/foundation/form/textarea"
                                             fieldLabel="Description"
-                                            name="./description"
+                                            name="description"
                                             rows="{Long}3"/>
                                     </items>
                                 </field>

@@ -95,6 +95,9 @@ public class FourCardFeatureSectionModel {
     @ChildResource
     private List<Resource> cards;
 
+    @ChildResource(name = "cards")
+    private Resource cardsParent;
+
     /**
      * Validated list of card items
      */
@@ -108,10 +111,21 @@ public class FourCardFeatureSectionModel {
     @PostConstruct
     protected void init() {
         validatedCards = new ArrayList<>();
-        
+
+        // Collect from list injection (children under 'cards')
         if (cards != null && !cards.isEmpty()) {
             for (Resource cardResource : cards) {
                 Card card = new Card(cardResource);
+                if (card.isValid()) {
+                    validatedCards.add(card);
+                }
+            }
+        }
+
+        // Fallback: iterate direct children of 'cards' parent if list injection didn't populate
+        if ((validatedCards == null || validatedCards.isEmpty()) && cardsParent != null) {
+            for (Resource child : cardsParent.getChildren()) {
+                Card card = new Card(child);
                 if (card.isValid()) {
                     validatedCards.add(card);
                 }
