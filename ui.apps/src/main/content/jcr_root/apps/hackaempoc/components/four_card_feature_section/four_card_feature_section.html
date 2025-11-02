@@ -1,0 +1,47 @@
+<!--
+  Four Card Feature Section Component
+  Description: Displays a header section with title and description, followed by a grid of 4 feature cards.
+  Author-configurable: heading, description, and all card content (image, title, description)
+-->
+<sly data-sly-use.clientlib="/libs/granite/sightly/templates/clientlib.html"/>
+<sly data-sly-call="${clientlib.css @ categories='hackaempoc.site'}"/>
+<section class="cmp-four-card-feature"
+         data-sly-use.model="com.hack.aem.poc.core.models.FourCardFeatureSectionModel"
+         data-sly-test="${model.valid}">
+    
+    <!-- Header Section -->
+    <div class="cmp-four-card-feature__header" data-sly-test="${model.heading || model.description}">
+        <h2 class="cmp-four-card-feature__heading" data-sly-test="${model.heading}">
+            ${model.heading @ context='html'}
+        </h2>
+        <p class="cmp-four-card-feature__description" data-sly-test="${model.description}">
+            ${model.description}
+        </p>
+    </div>
+
+    <!-- Cards Grid -->
+    <div class="cmp-four-card-feature__grid" data-sly-test="${model.cards}">
+        <article class="cmp-four-card-feature__card" data-sly-list.card="${model.cards}">
+            
+            <!-- Card Image -->
+            <div class="cmp-four-card-feature__card-image-wrapper" data-sly-test="${card.imagePath}">
+                <img class="cmp-four-card-feature__card-image" 
+                     src="${card.imagePath}" 
+                     alt="${card.imageAlt || card.title}" 
+                     loading="lazy" />
+            </div>
+
+            <!-- Card Content -->
+            <div class="cmp-four-card-feature__card-content">
+                <h3 class="cmp-four-card-feature__card-title" data-sly-test="${card.title}">
+                    ${card.title}
+                </h3>
+                <p class="cmp-four-card-feature__card-description" data-sly-test="${card.description}">
+                    ${card.description}
+                </p>
+            </div>
+
+        </article>
+    </div>
+
+</section>
